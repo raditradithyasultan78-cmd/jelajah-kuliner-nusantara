@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback Jawaban</title>
+
+    <style>
+
+        body{
+            font-family:Arial,sans-serif;
+            background:#f5f5f5;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            min-height:100vh;
+            margin:0;
+        }
+
+        .container{
+            background:white;
+            padding:40px;
+            border-radius:15px;
+            text-align:center;
+            box-shadow:0 4px 12px rgba(0,0,0,0.1);
+            max-width:650px;
+            width:90%;
+        }
+
+        .icon{
+            font-size:70px;
+            margin-bottom:10px;
+        }
+
+        .correct{
+            color:#2e8b57;
+        }
+
+        .wrong{
+            color:#c62828;
+        }
+
+        h1{
+            margin-bottom:15px;
+        }
+
+        .fact-box{
+            background:#f8f8f8;
+            padding:20px;
+            border-radius:10px;
+            margin:25px 0;
+        }
+
+        .fact-title{
+            color:#8B0000;
+            margin-bottom:10px;
+        }
+
+        .fact-text{
+            font-size:18px;
+            line-height:1.6;
+        }
+
+        .btn{
+            display:inline-block;
+            background:#8B0000;
+            color:white;
+            padding:12px 25px;
+            border:none;
+            border-radius:8px;
+            cursor:pointer;
+            font-size:16px;
+            transition:0.3s;
+        }
+
+        .btn:hover{
+            opacity:0.9;
+            transform:translateY(-2px);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        {% if is_correct %}
+
+            <div class="icon correct">✅</div>
+
+            <h1 class="correct">
+                Jawaban Benar!
+            </h1>
+
+            <p>
+                Hebat! Kamu berhasil menebak makanan dengan tepat.
+            </p>
+
+        {% else %}
+
+            <div class="icon wrong">❌</div>
+
+            <h1 class="wrong">
+                Jawaban Salah!
+            </h1>
+
+            <p>
+                Tidak apa-apa, yuk pelajari kuliner Nusantara lebih lanjut.
+            </p>
+
+        {% endif %}
+
+        <div class="fact-box">
+
+            <h3 class="fact-title">
+                📖 Fun Fact
+            </h3>
+
+            <p class="fact-text">
+                {{ fact }}
+            </p>
+
+        </div>
+
+        <form action="/game">
+
+            <button type="submit" class="btn">
+                Soal Berikutnya →
+            </button>
+
+        </form>
+
+    </div>
+
+</body>
+</html>

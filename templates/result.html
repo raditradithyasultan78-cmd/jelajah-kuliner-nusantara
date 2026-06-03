@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Hasil Akhir</title>
+
+    <style>
+
+        body{
+            font-family:Arial,sans-serif;
+            background:#f5f5f5;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+        }
+
+        .result-box{
+            background:white;
+            padding:40px;
+            border-radius:15px;
+            text-align:center;
+            box-shadow:0 4px 12px rgba(0,0,0,0.1);
+            max-width:600px;
+            width:90%;
+        }
+
+        h1{
+            color:#8B0000;
+            margin-bottom:20px;
+        }
+
+        .score{
+            font-size:32px;
+            font-weight:bold;
+            margin:20px 0;
+        }
+
+        .message{
+            font-size:18px;
+            margin-bottom:25px;
+        }
+
+        .btn{
+            display:inline-block;
+            background:#8B0000;
+            color:white;
+            padding:12px 25px;
+            border-radius:8px;
+            text-decoration:none;
+        }
+
+        .btn:hover{
+            opacity:0.9;
+        }
+
+        .btn:hover{
+            opacity:0.9;
+        }
+
+        .button-group{
+            margin-top:20px;
+        }
+
+        .btn-home{
+            display:inline-block;
+            background:#555;
+            color:white;
+            padding:12px 25px;
+            border-radius:8px;
+            text-decoration:none;
+            margin-left:10px;
+        }
+
+        .btn-home:hover{
+            opacity:0.9;
+        }
+
+    </style>
+
+</head>
+<body>
+
+    <div class="result-box">
+
+        <h1>🏆 Permainan Selesai!</h1>
+
+        <div class="score">
+            Skor Akhir: {{ score }}/10
+        </div>
+
+        {% if score >= 8 %}
+            <p class="message">
+                Hebat! Kamu sangat mengenal kuliner Nusantara.
+            </p>
+        {% elif score >= 5 %}
+            <p class="message">
+                Bagus! Pengetahuan kulinermu sudah cukup baik.
+            </p>
+        {% else %}
+            <p class="message">
+                Yuk belajar lagi tentang kuliner Nusantara!
+            </p>
+        {% endif %}
+
+        <div class="button-group">
+
+            <a href="/start-game" class="btn">
+               Main Lagi
+            </a>
+
+            <a href="/" class="btn-home">
+               Kembali ke Home
+            </a>
+
+</div>
+
+    </div>
+
+</body>
+</html>
